@@ -1,0 +1,281 @@
+/* 重置默认边距和内边距，保证背景干净 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    padding: 24px;
+    margin: 0;
+}
+
+/* A4纸张容器 */
+.a4-paper {
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 2px;
+    overflow: auto;
+    position: relative;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    scroll-behavior: smooth;
+}
+
+.a4-content {
+    padding: 15mm 20mm;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* 标题样式 */
+.title {
+    display: inline-block;
+    width: fit-content;
+    width: -moz-fit-content;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    border-bottom: 6px solid #633103;
+    padding-bottom: 4px;
+    margin-bottom: 24px;
+    letter-spacing: -0.3px;
+}
+
+/* 标题和输入框所在的行 */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+/* 无边框输入框 */
+.product {
+    border: none;
+    background: transparent;
+    color: black;
+    padding: 8px 0;
+    text-align: right;
+    outline: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.product:focus {
+    border-bottom-color: #3b82f6;
+}
+
+.product::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+/* 表格样式 */
+.subtitle {
+    width: 100%;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+}
+
+.subtitle td {
+    padding: 4px 0;
+}
+
+/* 两列布局容器 */
+.two-columns {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* 每一列 - 作为相对定位的容器 */
+.column {
+    flex: 1;
+    height: 200px;
+    position: relative;  /* 为内部的绝对定位图片框提供参考 */
+}
+
+/* 图片框容器 - 占满整个列 */
+.image-box-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* 统一的图片框样式（所有图片框都使用绝对定位居中） */
+.image-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+    max-width: 300px;
+    max-height: 300px;
+    min-width: 120px;
+    min-height: 120px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #cbd5e1;
+}
+
+.image-box:hover {
+    transform: translate(-50%, -50%) scale(1.02);
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15);
+    border-color: #3b82f6;
+}
+
+/* 占位符样式 */
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    text-align: center;
+    padding: 16px;
+    width: 100%;
+    height: 100%;
+}
+
+.placeholder-icon {
+    width: 48px;
+    height: 48px;
+    color: #cbd5e1;
+}
+
+.placeholder p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.hint {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* 上传后的图片样式 */
+.uploaded-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* 点击反馈 */
+.image-box:active {
+    transform: translate(-50%, -50%) scale(0.98);
+}
+
+/* 固定高度区块 */
+.fixed-block-15-percent {
+    width: 100%;
+    height: 25%;
+    margin-bottom: 5px;
+    position: relative;  /* 为内部的绝对定位图片框提供参考 */
+}
+
+/* 字体声明 */
+@font-face {
+    font-family: '汉仪旗黑';
+    src: url('fonts/HYQiHei-85S-13.otf') format('opentype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+.font-title {
+    font-size: 24px;
+    font-weight: bold;
+    font-family: '汉仪旗黑', 'HYQiHei', 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+}
+
+.font-subtitle {
+    font-size: 17px;
+    font-weight: bold;
+    font-family: '汉仪旗黑', 'HYQiHei', 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    .a4-paper {
+        box-shadow: none;
+        margin: 0 auto;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    body, .a4-paper {
+        background: white;
+    }
+}
+
+/* 滚动条样式 */
+.a4-paper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.a4-paper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.a4-paper::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* 响应式 */
+@media (max-width: 220mm) {
+    body {
+        padding: 12px;
+        overflow-x: auto;
+    }
+}
+
+/* 尺寸标注 */
+.a4-paper::after {
+    content: "210mm × 297mm";
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 9px;
+    background: rgba(255,255,240,0.8);
+    padding: 2px 8px;
+    border-radius: 20px;
+    color: #334155;
+    font-family: monospace;
+    letter-spacing: 0.3px;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    backdrop-filter: blur(2px);
+}
