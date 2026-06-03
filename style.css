@@ -85,14 +85,16 @@ body {
 /* 表格样式 */
 .subtitle {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 2px;
     border-collapse: collapse;
 }
 
 .subtitle td {
     padding: 4px 0;
 }
-
+.subtitle td:first-of-type {
+    width: 20px;
+}
 /* 两列布局容器 */
 .two-columns {
     display: flex;
@@ -278,4 +280,53 @@ body {
     pointer-events: none;
     transition: opacity 0.2s;
     backdrop-filter: blur(2px);
+}
+
+.spec-table {
+    width: 95%;
+    border-collapse: collapse;
+    margin: 16px auto;
+    border: 1px solid black;
+}
+
+.spec-table tr {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.spec-table th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: black;
+    padding: 0px 0px;
+    width: 45%;
+    background-color: white;
+    border: 1px solid black; 
+}
+
+.spec-table td {
+    padding: 0px 8px;
+    border: 1px solid black; 
+}
+
+.spec-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    color: black;
+    padding: -100px 0;
+    outline: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.spec-input:focus {
+    border-bottom-color: #3b82f6;
+}
+
+.spec-input::placeholder {
+    color: #94a3b8;
+    font-size: 12px;
 }
