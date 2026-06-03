@@ -27,46 +27,103 @@
     });
 })();
 
-// 第二部分：图片上传功能（修正版）
+// 第二部分：多图片上传功能（无边框动画版 - 支持3个独立的图片选择器）
 (function() {
     // 等待 DOM 加载完成
     document.addEventListener('DOMContentLoaded', function() {
-        // 获取 DOM 元素
-        const imageBox = document.getElementById('imageBox');
-        const imageInput = document.getElementById('imageInput');
-        const uploadedImage = document.getElementById('uploadedImage');
-        const placeholder = document.getElementById('placeholder');
-        
-        // 如果元素不存在，提前退出（避免报错）
-        if (!imageBox || !imageInput || !uploadedImage || !placeholder) {
-            console.warn('图片上传元素未找到，请检查 HTML 中的 id 是否正确');
-            return;
-        }
-        
+        // 定义三个图片框的配置
+        const imageBoxesConfig = [
+            {
+                boxId: 'imageBox1',
+                imgId: 'uploadedImage1',
+                inputId: 'imageInput1',
+                placeholderSelector: '#imageBox1 .placeholder'
+            },
+            {
+                boxId: 'imageBox2',
+                imgId: 'uploadedImage2',
+                inputId: 'imageInput2',
+                placeholderSelector: '#imageBox2 .placeholder'
+            },
+            {
+                boxId: 'imageBox3',
+                imgId: 'uploadedImage3',
+                inputId: 'imageInput3',
+                placeholderSelector: '#imageBox3 .placeholder'
+            }
+        ];
+
+        // 存储每个图片框对应的文件输入框（动态创建）
+        const fileInputs = {};
+
         /**
-         * 显示图片（替换占位符）
+         * 创建隐藏的文件输入框
          */
-        function displayImage(imageUrl) {
+        function createFileInput(inputId) {
+            let input = document.getElementById(inputId);
+            if (!input) {
+                input = document.createElement('input');
+                input.type = 'file';
+                input.id = inputId;
+                input.accept = 'image/jpeg,image/png,image/gif,image/webp';
+                input.style.display = 'none';
+                document.body.appendChild(input);
+            }
+            return input;
+        }
+
+        /**
+         * 显示图片（替换占位符）- 无边框动画
+         */
+        function displayImage(imageBox, uploadedImage, placeholder, imageUrl) {
+            // 先设置图片源
             uploadedImage.src = imageUrl;
+            
+            // 添加淡入动画效果（仅透明度）
+            uploadedImage.style.opacity = '0';
             uploadedImage.style.display = 'block';
-            placeholder.style.display = 'none';
-            imageBox.style.border = '2px solid #3b82f6';
+            
+            // 占位符淡出
+            placeholder.style.transition = 'opacity 0.2s ease';
+            placeholder.style.opacity = '0';
+            
+            setTimeout(() => {
+                placeholder.style.display = 'none';
+                placeholder.style.opacity = '1';
+                
+                // 图片淡入
+                uploadedImage.style.transition = 'opacity 0.3s ease';
+                uploadedImage.style.opacity = '1';
+            }, 150);
         }
         
         /**
-         * 重置到占位符状态
+         * 重置到占位符状态 - 无边框动画
          */
-        function resetToPlaceholder() {
-            uploadedImage.style.display = 'none';
-            placeholder.style.display = 'flex';
-            uploadedImage.src = '';
-            imageBox.style.border = '2px dashed #cbd5e1';
+        function resetToPlaceholder(imageBox, uploadedImage, placeholder) {
+            // 图片淡出
+            uploadedImage.style.transition = 'opacity 0.2s ease';
+            uploadedImage.style.opacity = '0';
+            
+            setTimeout(() => {
+                uploadedImage.style.display = 'none';
+                uploadedImage.src = '';
+                uploadedImage.style.opacity = '1';
+                
+                // 占位符淡入
+                placeholder.style.display = 'flex';
+                placeholder.style.opacity = '0';
+                setTimeout(() => {
+                    placeholder.style.transition = 'opacity 0.3s ease';
+                    placeholder.style.opacity = '1';
+                }, 10);
+            }, 150);
         }
         
         /**
          * 处理选中的图片文件
          */
-        function handleImageFile(file) {
+        function handleImageFile(file, imageBox, uploadedImage, placeholder) {
             if (!file || !file.type.startsWith('image/')) {
                 alert('请选择一个有效的图片文件（JPG、PNG、GIF、WebP等）');
                 return false;
@@ -78,11 +135,19 @@
                 return false;
             }
             
+            // 添加加载时的背景色提示（无边框变化）
+            const originalBgColor = imageBox.style.backgroundColor;
+            imageBox.style.transition = 'background-color 0.2s ease';
+            imageBox.style.backgroundColor = '#fef3c7';
+            
             const reader = new FileReader();
             reader.onload = function(e) {
-                displayImage(e.target.result);
+                // 恢复背景色
+                imageBox.style.backgroundColor = originalBgColor;
+                displayImage(imageBox, uploadedImage, placeholder, e.target.result);
             };
             reader.onerror = function() {
+                imageBox.style.backgroundColor = originalBgColor;
                 alert('图片读取失败，请重试');
             };
             reader.readAsDataURL(file);
@@ -90,29 +155,50 @@
         }
         
         /**
-         * 点击图片框触发文件选择
+         * 设置图片框的交互功能
          */
-        function triggerFileSelect() {
-            imageInput.click();
-        }
-        
-        /**
-         * 监听文件选择变化
-         */
-        function setupFileInputListener() {
-            imageInput.addEventListener('change', function(e) {
+        function setupImageBox(config) {
+            const imageBox = document.getElementById(config.boxId);
+            const uploadedImage = document.getElementById(config.imgId);
+            const placeholder = document.querySelector(config.placeholderSelector);
+            
+            if (!imageBox || !uploadedImage || !placeholder) {
+                console.warn(`图片框 ${config.boxId} 元素未找到，跳过初始化`);
+                return false;
+            }
+            
+            // 创建对应的文件输入框
+            const fileInput = createFileInput(config.inputId);
+            fileInputs[config.boxId] = fileInput;
+            
+            /**
+             * 触发文件选择
+             */
+            function triggerFileSelect() {
+                fileInput.click();
+            }
+            
+            /**
+             * 监听文件选择变化
+             */
+            fileInput.addEventListener('change', function(e) {
                 const file = e.target.files[0];
                 if (file) {
-                    handleImageFile(file);
+                    handleImageFile(file, imageBox, uploadedImage, placeholder);
                 }
-                imageInput.value = '';
+                fileInput.value = '';
             });
-        }
-        
-        /**
-         * 支持拖拽上传
-         */
-        function setupDragAndDrop() {
+            
+            /**
+             * 点击图片框触发文件选择
+             */
+            imageBox.addEventListener('click', function(e) {
+                triggerFileSelect();
+            });
+            
+            /**
+             * 支持拖拽上传（无边框高亮效果，仅有背景色变化）
+             */
             ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
                 imageBox.addEventListener(eventName, preventDefaults, false);
             });
@@ -131,17 +217,12 @@
             });
             
             function highlight() {
-                imageBox.style.backgroundColor = '#f8fafc';
-                imageBox.style.border = '2px solid #3b82f6';
+                imageBox.style.transition = 'background-color 0.15s ease';
+                imageBox.style.backgroundColor = '#eff6ff';
             }
             
             function unhighlight() {
                 imageBox.style.backgroundColor = '';
-                if (uploadedImage.style.display === 'block') {
-                    imageBox.style.border = '2px solid #3b82f6';
-                } else {
-                    imageBox.style.border = '2px dashed #cbd5e1';
-                }
             }
             
             imageBox.addEventListener('drop', handleDrop, false);
@@ -153,40 +234,59 @@
                 if (files && files.length > 0) {
                     const file = files[0];
                     if (file.type.startsWith('image/')) {
-                        handleImageFile(file);
+                        handleImageFile(file, imageBox, uploadedImage, placeholder);
                     } else {
                         alert('请拖拽图片文件（JPG、PNG、GIF、WebP等）');
                     }
                 }
             }
-        }
-        
-        /**
-         * 支持右键重置图片
-         */
-        function setupContextMenuReset() {
+            
+            /**
+             * 支持右键重置图片
+             */
             imageBox.addEventListener('contextmenu', function(e) {
                 e.preventDefault();
-                if (uploadedImage.style.display === 'block') {
+                if (uploadedImage.style.display === 'block' && uploadedImage.style.opacity !== '0') {
                     if (confirm('确定要移除当前图片吗？')) {
-                        resetToPlaceholder();
+                        resetToPlaceholder(imageBox, uploadedImage, placeholder);
                     }
                 }
             });
+            
+            return true;
         }
         
-        /**
-         * 初始化
-         */
-        function init() {
-            imageBox.addEventListener('click', triggerFileSelect);
-            setupFileInputListener();
-            setupDragAndDrop();
-            setupContextMenuReset();
-            console.log('图片选择器已初始化 | 支持点击上传和拖拽上传 | 右键点击可移除图片');
-        }
+        // 初始化所有图片框
+        let successCount = 0;
+        imageBoxesConfig.forEach(config => {
+            if (setupImageBox(config)) {
+                successCount++;
+            }
+        });
         
-        // 开始初始化
-        init();
+        console.log(`图片选择器已初始化 | 成功初始化 ${successCount} 个图片框 | 支持点击上传、拖拽上传、右键移除图片 | 已移除边框效果`);
+        
+        // 添加极简的悬停效果（仅轻微上浮，无边框变化）
+        const style = document.createElement('style');
+        style.textContent = `
+            .image-box {
+                transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+                cursor: pointer;
+            }
+            .image-box:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+            }
+            .uploaded-image {
+                transition: opacity 0.3s ease, transform 0.2s ease;
+            }
+            .uploaded-image:hover {
+                transform: scale(1.01);
+            }
+            .placeholder {
+                transition: opacity 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
     });
 })();

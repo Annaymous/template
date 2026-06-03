@@ -17,38 +17,54 @@
     <div class="a4-paper">
         <div class="a4-content">
             <div class="header-row">
-                <div class="title">Domilight</div>
+                <div class="title font-title">Domilight</div>
                 <input class="product font-title" type="text" placeholder="请输入产品名称" value="">
             </div>
             
             <table class="subtitle">
             <tr>
-                <td><img src="img/icon.png" width="17"></td>
+                <td><svg width="17" height="17" viewBox="0 0 100 100" style="display: inline-block; vertical-align: middle;">
+        <rect width="100" height="100" fill="#E47F29"/></svg></td>
                 <td class="font-subtitle">Transmittance/Wavelength</td>
             </tr>
             </table>
             <div class="two-columns">
-                <div class="column left">
+                <div class="column-left">
                     <!-- 左边图片框 -->
-                    <div class="image-box">
-                        <img src="img/icon.png" alt="左侧图片">
+                    <div class="image-box" id="imageBox1">
+                        <div class="placeholder" id="placeholder">
+                            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <p>点击此处选择图片</p>
+                            <span class="hint">支持 JPG、PNG、GIF、WebP</span>
+                        </div>
+                        <img id="uploadedImage1" class="uploaded-image" style="display: none;" alt="上传的图片">
                     </div>
                 </div>
-                <div class="column right">
+                <div class="column-right">
                     <!-- 右边图片框 -->
-                    <div class="image-box">
-                        <img src="img/icon.png" alt="右侧图片">
+                    <div class="image-box" id="imageBox2">
+                        <div class="placeholder" id="placeholder">
+                            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <p>点击此处选择图片</p>
+                            <span class="hint">支持 JPG、PNG、GIF、WebP</span>
+                        </div>
+                        <img id="uploadedImage2" class="uploaded-image" style="display: none;" alt="上传的图片">
                     </div>
                 </div>
             </div>
             <table class="subtitle">
             <tr>
-                <td><img src="img/icon.png" width="17"></td>
+                <td><svg width="17" height="17" viewBox="0 0 100 100" style="display: inline-block; vertical-align: middle;">
+        <rect width="100" height="100" fill="#E47F29"/></svg></td>
                 <td class="font-subtitle">Dimensions</td>
             </tr>
             </table>
-            <div class="fixed-block-15-percent">
-                <div class="image-box" id="imageBox">
+            <div class="dimensions-section">
+                <div class="image-box" id="imageBox3">
                     <div class="placeholder" id="placeholder">
                         <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -56,12 +72,13 @@
                         <p>点击此处选择图片</p>
                         <span class="hint">支持 JPG、PNG、GIF、WebP</span>
                     </div>
-                    <img id="uploadedImage" class="uploaded-image" style="display: none;" alt="上传的图片">
+                    <img id="uploadedImage3" class="uploaded-image" style="display: none;" alt="上传的图片">
                 </div>
-            </div>            
+            </div>
             <table class="subtitle">
             <tr>
-                <td><img src="img/icon.png" width="17"></td>
+                <td><svg width="17" height="17" viewBox="0 0 100 100" style="display: inline-block; vertical-align: middle;">
+        <rect width="100" height="100" fill="#E47F29"/></svg></td>
                 <td class="font-subtitle">Specification</td>
             </tr>
             </table> 
@@ -123,13 +140,19 @@
                     <td><input type="text" class="spec-input" placeholder="请输入"></td>
                 </tr>
             </table>                       
+            <div class="end-page">
+                <div class="end-page-left" style="height: 30px;">
+                    <a href="https://www.domilight.com/" target="_blank" class="website-link font-subtitle" style="color: black;">www.domilight.com</a>
+                </div>
+                <div class="end-page-right" style="height: 30px;">
+                    <img src="img/logo.png" width="30" >
+                </div>
+            </div>
             
-            <a href="https://www.domilight.com/" class="footer-link" target="_blank">www.domilight.com</a>
             
         </div>
     </div>
-    
-    
+        
     <input type="file" id="imageInput" accept="image/jpeg,image/png,image/gif,image/webp" style="display: none;">
     <script src="main.js"></script>
 </body>
