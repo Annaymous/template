@@ -19,6 +19,12 @@
     font-family: '汉仪旗黑', 'HYQiHei', 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
 }
 
+.font-context {
+    font-size: 70px;
+    font-weight: normal; 
+
+    font-family: 'Times New Roman', '宋体', SimSun, 'Songti SC', serif;
+}
 /* 重置默认边距和内边距，保证背景干净 */
 * {
     margin: 0;
@@ -112,7 +118,7 @@ body {
 }
 
 .subtitle td {
-    padding: 3px 0;
+    padding: -100px 0;
 }
 .subtitle td:first-of-type {
     width: 20px;
@@ -216,9 +222,6 @@ body {
     transform: translate(-50%, -50%) scale(0.98);
 }
 
-
-
-
 /* 打印样式 */
 @media print {
     body {
@@ -281,7 +284,6 @@ body {
     color: black;
     padding: 0px 0px;
     width: 45%;
-
     border: 1px solid black; 
 }
 
@@ -300,7 +302,7 @@ body {
     outline: none;
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s;
-    font-family: inherit;
+        font-family: 'Times New Roman', '宋体', SimSun, 'Songti SC', serif;
     text-align: center;  /* 水平居中 */
     line-height: normal; /* 确保行高正常 */
 }
